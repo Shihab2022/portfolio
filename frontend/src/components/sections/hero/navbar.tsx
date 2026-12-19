@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { NAV_ITEMS } from "./../../../data/navItems";
 
 const Navbar = () => {
@@ -8,8 +9,8 @@ const Navbar = () => {
     <>
       <nav className="fixed top-0 left-0 w-full z-50   backdrop-blur-md transition-all duration-300">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <a
-            href="#"
+          <Link
+            href="/"
             className="text-xl font-black tracking-tight text-white flex items-center gap-2.5 group"
           >
             <span className="relative flex h-3 w-3">
@@ -23,11 +24,11 @@ const Navbar = () => {
               </span>
               dev
             </span>
-          </a>
+          </Link>
 
           <div className="hidden md:flex items-center gap-10 text-sm font-semibold text-slate-400">
             {NAV_ITEMS.map((item) => (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 className="relative py-2 text-slate-400 hover:text-white transition-colors duration-300 group"
@@ -35,19 +36,19 @@ const Navbar = () => {
                 {item.label}
 
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-linear-to-r from-cyan-400 to-blue-500 transition-all duration-700 ease-out group-hover:w-full" />
-              </a>
+              </Link>
             ))}
           </div>
 
           <div className="hidden md:block">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-xs font-bold tracking-wider uppercase rounded-full group bg-linear-to-br from-cyan-500 to-blue-600 group-hover:from-cyan-500 group-hover:to-blue-600 text-white focus:ring-2 focus:outline-none focus:ring-cyan-800 transition-all duration-300 hover:scale-[1.04] hover:shadow-[0_0_20px_rgba(0,180,216,0.3)]"
             >
               <span className="relative px-5 py-2.5 transition-all duration-300 ease-in bg-slate-950 rounded-full group-hover:bg-opacity-0">
                 {`Let's Chat`}
               </span>
-            </a>
+            </Link>
           </div>
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -72,22 +73,22 @@ const Navbar = () => {
         >
           <div className="flex flex-col gap-6 text-base font-semibold">
             {NAV_ITEMS.map((item) => (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className="text-slate-300 hover:text-cyan-400 border-b border-slate-900/60 pb-3 transition-colors duration-200"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={() => setIsOpen(false)}
               className="mt-4 text-center px-5 py-3 rounded-full text-xs font-bold tracking-wider uppercase bg-linear-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/20"
             >
               {`  Let's Chat`}
-            </a>
+            </Link>
           </div>
         </div>
       </nav>

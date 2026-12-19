@@ -28,6 +28,37 @@ export interface ProjectDataSource {
   status: string;
 }
 
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  detail: string;
+}
+
+export interface ProjectArchitectureStep {
+  step: string;
+  title: string;
+  description: string;
+  tech: string;
+}
+
+export interface ProjectGalleryItem {
+  title: string;
+  caption: string;
+  image: string;
+}
+
+export interface ProjectMeta {
+  role: string;
+  timeline: string;
+  team: string;
+  status: string;
+}
+
+export interface ProjectLesson {
+  title: string;
+  detail: string;
+}
+
 export interface ProjectItems {
   id: string;
   number: string;
@@ -46,6 +77,15 @@ export interface ProjectItems {
   accomplishments: string[];
   liveUrl: string;
   githubUrl: string;
+  // Extended Case Study fields
+  meta?: ProjectMeta;
+  metrics?: ProjectMetric[];
+  problemStatement?: string;
+  solutionOverview?: string;
+  architectureFlow?: ProjectArchitectureStep[];
+  gallery?: ProjectGalleryItem[];
+  lessonsLearned?: ProjectLesson[];
+  // Optional project-specific sections
   visualizations?: ProjectVisualization[];
   heatmapGradients?: string[];
   mapStyles?: ProjectMapStyle[];
@@ -68,6 +108,68 @@ export const PROJECTS: ProjectItems[] = [
       "A B2B + B2C technical hiring platform featuring proctored AI video interviews with live speech transcription, an AI resume builder & ATS analyzer with PDF parsing and Vision OCR, and configurable server-timed coding / MCQ / written assessments with Redis-cached hiring analytics.",
     image:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
+    meta: {
+      role: "Full-Stack Engineer", // TODO: Update with your exact role title if different
+      timeline: "3 Months", // TODO: Update with actual project duration (dummy data)
+      team: "Solo Developer", // TODO: Update with actual team size (dummy data)
+      status: "Live Production", // TODO: Update if status changes
+    },
+    metrics: [
+      {
+        label: "ATS Score Scale",
+        value: "0–100",
+        detail: "Job-match gap analysis with rule-based fallback",
+      },
+      {
+        label: "Interview Timer",
+        value: "5 min",
+        detail: "Enforced per proctored AI video question",
+      },
+      {
+        label: "Assessment Modes",
+        value: "3+", // TODO: Update with exact count if you have more modes (dummy data)
+        detail: "Coding, MCQ & written with server-enforced clocks",
+      },
+      {
+        label: "Analytics Caching",
+        value: "Redis",
+        detail: "Cached rankings & question performance insights",
+      },
+    ],
+    problemStatement:
+      "Technical hiring teams often juggle disconnected tools for timed coding tests, video screening, and resume reviews—leaving them vulnerable to client-side timer tampering, inconsistent interview grading, and slow candidate shortlisting. Candidates also struggle with opaque ATS filters and receive little actionable feedback when tailoring resumes.", // TODO: Refine with specific user pain points you observed (dummy data)
+    solutionOverview:
+      "SkillGauge unifies the entire hiring funnel in a single full-stack platform: server-authoritative timed assessments with anti-cheating logs, proctored AI video interviews with MediaRecorder and live speech transcription scored against structured rubrics, and a PDF/Vision OCR resume analyzer with deterministic fallback when LLM APIs are unavailable.", // TODO: Refine if you want to add more product context
+    architectureFlow: [
+      {
+        step: "01",
+        title: "Next.js Client & Capture",
+        description:
+          "App Router UI handles Monaco coding editor, MediaRecorder video capture, live speech transcription, and real-time proctoring signals.",
+        tech: "Next.js • TypeScript",
+      },
+      {
+        step: "02",
+        title: "Express API & Server Clock",
+        description:
+          "JWT-authenticated REST layer enforces exam expiry clocks, auto-submit rules, RBAC permissions, and idempotent payment callbacks.",
+        tech: "Express.js • JWT • RBAC",
+      },
+      {
+        step: "03",
+        title: "AI & OCR Pipeline",
+        description:
+          "Gemini / OpenAI score interview transcripts and analyze PDF/OCR resumes with rubric- and rule-based fallbacks for reliability.",
+        tech: "Gemini • OpenAI • OCR",
+      },
+      {
+        step: "04",
+        title: "Storage & Cached Insights",
+        description:
+          "PostgreSQL + Prisma persist attempts, audit logs, and billing records while Redis caches heavy question-performance analytics.",
+        tech: "PostgreSQL • Redis",
+      },
+    ],
     techCategorized: {
       frontend: [
         "Next.js (App Router)",
@@ -137,6 +239,38 @@ export const PROJECTS: ProjectItems[] = [
       "Built an AI resume builder and ATS analyzer using PDF parsing and Vision OCR to deliver 0–100 scoring, job-match gap analysis, and bullet/cover-letter rewrites backed by rule-based fallback.",
       "Designed configurable timed assessments with server-enforced clocks, anti-cheating logs, and Redis-cached analytics tracking question performance for candidate rankings and hiring insights.",
     ],
+    gallery: [
+      {
+        title: "Timed Assessment Workspace", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual SkillGauge coding/assessment dashboard screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+      {
+        title: "Proctored AI Video Interview", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual AI video interview & transcription screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+      {
+        title: "Hiring Analytics & ATS Reports", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual Redis-cached analytics & ATS scoring view.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: "Always Ship Deterministic Fallbacks for AI",
+        detail:
+          "Pairing LLM transcript scoring and ATS analysis with rubric- and rule-based fallbacks ensures interviews and resume reviews never fail silently during API rate limits or outages.", // TODO: Adjust with your own retrospective note
+      },
+      {
+        title: "Never Trust Client Clocks in Assessments",
+        detail:
+          "Making the backend the single source of truth for expiry timers prevents tampering and keeps auto-submission consistent even across refreshes or dropped connections.", // TODO: Adjust with your own retrospective note
+      },
+    ],
     liveUrl: "https://developer-assessment-self.vercel.app/",
     githubUrl: "https://github.com/Shihab2022/Developer-Assessment",
   },
@@ -151,6 +285,68 @@ export const PROJECTS: ProjectItems[] = [
       "An event-driven 1:1 and group messaging platform with <50 ms Socket.io delivery, WebRTC audio/video calls, a context-aware @ai assistant, AI translation, unread thread summarization, and draft tone rewriting backed by indexed PostgreSQL schemas.",
     image:
       "https://images.unsplash.com/photo-1611606063065-ee7946f0787a?q=80&w=1200&auto=format&fit=crop",
+    meta: {
+      role: "Full-Stack Engineer", // TODO: Update with your exact role title if different
+      timeline: "2.5 Months", // TODO: Update with actual project duration (dummy data)
+      team: "Solo Developer", // TODO: Update with actual team size (dummy data)
+      status: "Live Production", // TODO: Update if status changes
+    },
+    metrics: [
+      {
+        label: "Message Latency",
+        value: "<50 ms",
+        detail: "Event-driven 1:1 & group delivery via Socket.io",
+      },
+      {
+        label: "AI Workflows",
+        value: "4",
+        detail: "@ai assistant, translation, summary & tone rewrite",
+      },
+      {
+        label: "Media Calling",
+        value: "WebRTC",
+        detail: "Audio & video calls with Socket.io signaling",
+      },
+      {
+        label: "Deployment",
+        value: "Docker",
+        detail: "Multi-container Nginx + SPA + API setup",
+      },
+    ],
+    problemStatement:
+      "Modern team and social chat apps frequently suffer from language barriers, overwhelming unread backlogs, and cluttered third-party tools for quick AI assistance or voice/video calls. Users want instant messaging that feels effortless while helping them catch up, translate, and communicate clearly inside the same thread.", // TODO: Refine with your own product story (dummy data)
+    solutionOverview:
+      "Chatty combines an ultra-low-latency Socket.io messaging engine with WebRTC calling and native, context-aware AI helpers—letting users invoke @ai right inside a conversation, auto-translate messages, summarize unread threads, and rewrite draft tone using cached per-chat preferences.", // TODO: Refine if needed
+    architectureFlow: [
+      {
+        step: "01",
+        title: "React + Redux Client",
+        description:
+          "Optimistic Redux UI updates paired with socket.io-client, WebRTC media streams, QR scanner, and smart text suggestions.",
+        tech: "React • TypeScript • Redux",
+      },
+      {
+        step: "02",
+        title: "Nginx & Socket.io Hub",
+        description:
+          "WebSocket-aware reverse proxy routes live room broadcasts, presence, typing indicators, read receipts, and WebRTC signaling.",
+        tech: "Nginx • Socket.io",
+      },
+      {
+        step: "03",
+        title: "REST & Generative AI Layer",
+        description:
+          "Express REST endpoints power OAuth 2.0 auth, media uploads, AI translation, thread summarization, and tone rewriting with cached prefs.",
+        tech: "Express • Generative AI",
+      },
+      {
+        step: "04",
+        title: "Indexed Hybrid Data",
+        description:
+          "Indexed PostgreSQL schemas store threads, friendships, blocks, call logs, and settings alongside MongoDB message payloads and Cloudinary media.",
+        tech: "PostgreSQL • MongoDB",
+      },
+    ],
     techCategorized: {
       frontend: [
         "React",
@@ -239,6 +435,38 @@ export const PROJECTS: ProjectItems[] = [
       "Designed indexed PostgreSQL schemas for threads, friendships, blocks, and user settings to power fast presence, read receipts, image/PDF sharing, and QR invites.",
       "Authored a multi-container Render deployment (Nginx load-balancer + SPA + API) with WebSocket-aware reverse proxying.",
     ],
+    gallery: [
+      {
+        title: "Real-Time 1:1 & Group Chat", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual Chatty messaging & @ai assistant screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1611606063065-ee7946f0787a?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+      {
+        title: "WebRTC Audio & Video Calling", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual in-app video call & call history screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+      {
+        title: "AI Translation & Thread Summary", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual AI summary & tone rewrite UI screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: "Optimistic UI + Idempotent Events",
+        detail:
+          "Pairing immediate Redux state updates with clear server acknowledgment keeps chat interactions snappy while avoiding duplicate messages on reconnects.", // TODO: Adjust with your own retrospective note
+      },
+      {
+        title: "Per-Chat Cached AI Preferences Matter",
+        detail:
+          "Remembering translation language and tone settings per conversation makes AI features feel native instead of forcing users to reconfigure prompts every time.", // TODO: Adjust with your own retrospective note
+      },
+    ],
     liveUrl: "https://chat-app-lyart-nine-78.vercel.app",
     githubUrl: "https://github.com/Shihab2022/chat-app",
   },
@@ -253,6 +481,68 @@ export const PROJECTS: ProjectItems[] = [
       "Spatial analytics engine providing territory mapping, catchment area calculations, competitor density heatmaps, and dynamic ROI forecasts for commercial site selection.",
     image:
       "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1200&auto=format&fit=crop",
+    meta: {
+      role: "Full-Stack & GIS Engineer", // TODO: Update with your exact role title if different
+      timeline: "2 Months", // TODO: Update with actual project duration (dummy data)
+      team: "Solo Developer", // TODO: Update with actual team size (dummy data)
+      status: "Live Production", // TODO: Update if status changes
+    },
+    metrics: [
+      {
+        label: "Spatial Features",
+        value: "100K+",
+        detail: "Smoothly rendered via GPU-accelerated Deck.gl",
+      },
+      {
+        label: "Layer Modes",
+        value: "6",
+        detail: "Scatter, Icon, Heatmap, Cluster, Hexagon & Density",
+      },
+      {
+        label: "POI Categories",
+        value: "13",
+        detail: "Retail, food, medical, transport, malls & more",
+      },
+      {
+        label: "Regions Covered",
+        value: "12",
+        detail: "4 Indian metros & all 8 Bangladesh divisions",
+      },
+    ],
+    problemStatement:
+      "Commercial site selection depends on understanding competitor density, transit access, and local demographics across tens of thousands of points of interest—yet conventional web maps lag severely or lock analysts into rigid, unshareable views.", // TODO: Refine with your own project motivation (dummy data)
+    solutionOverview:
+      "Retail GIS Intelligence (PlaceDesk) pairs Deck.gl GPU-accelerated vector layers with Mapbox GL base maps and PostGIS spatial indexing. Users can filter 13 POI categories across 6 visualization modes, run instant command-palette searches, export high-res maps or GeoJSON datasets, and share exact workspace states via encoded URLs.", // TODO: Refine if needed
+    architectureFlow: [
+      {
+        step: "01",
+        title: "Dataset & API Ingestion",
+        description:
+          "Combines GitHub-backed Delhi POI API datasets, regional JSON layers, and custom CSV / Excel / GeoJSON uploads.",
+        tech: "REST • CSV • GeoJSON",
+      },
+      {
+        step: "02",
+        title: "PostGIS Spatial Engine",
+        description:
+          "Executes indexed spatial queries for catchment buffers, competitor density, and district-level market breakdowns.",
+        tech: "Node.js • PostGIS",
+      },
+      {
+        step: "03",
+        title: "GPU Canvas Rendering",
+        description:
+          "Deck.gl overlays render 100K+ spatial features across 6 interactive modes atop 6 selectable Mapbox GL map themes.",
+        tech: "Deck.gl • Mapbox GL",
+      },
+      {
+        step: "04",
+        title: "Workspace & Export",
+        description:
+          "Shareable URL state encoding, command-palette search (Ctrl/⌘ + K), Street View, and PNG/JPG/CSV/GeoJSON exports.",
+        tech: "Next.js • TypeScript",
+      },
+    ],
     techCategorized: {
       frontend: [
         "Next.js",
@@ -308,6 +598,38 @@ export const PROJECTS: ProjectItems[] = [
       "Optimized client web canvas to smoothly render over 100,000 spatial data points.",
       "Real spatial indexing powered by the PostGIS backend.",
       "Seamless real + mock data layers combined into one unified workspace.",
+    ],
+    gallery: [
+      {
+        title: "Multi-Layer Spatial Workspace", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual PlaceDesk map & layer controls screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+      {
+        title: "Heatmap & Hexagon Aggregations", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual Deck.gl heatmap/hexagon layer view.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+      {
+        title: "Market Analytics Drawer", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual district insights & analytics panel screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: "Shareable URL State Beats Heavy Save Flows",
+        detail:
+          "Encoding active city, map style, layers, and viewport into the URL lets analysts share exact spatial findings in a single link without extra backend round trips.", // TODO: Adjust with your own retrospective note
+      },
+      {
+        title: "GPU Batching Keeps Large Maps Smooth",
+        detail:
+          "Offloading heavy point and hexagon rendering to Deck.gl WebGL layers keeps zooming and filtering responsive even on modest laptops.", // TODO: Adjust with your own retrospective note
+      },
     ],
     visualizations: [
       {
@@ -458,6 +780,68 @@ export const PROJECTS: ProjectItems[] = [
       "An end-to-end home-service marketplace connecting customers with verified technicians. Features real-time booking lifecycle and payment tracking, an interactive nearest-match map, a task/job-request marketplace, automated email notifications, and custom PDF invoice exports.",
     image:
       "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop",
+    meta: {
+      role: "Full-Stack Engineer", // TODO: Update with your exact role title if different
+      timeline: "6 Weeks", // TODO: Update with actual project duration (dummy data)
+      team: "Solo Developer", // TODO: Update with actual team size (dummy data)
+      status: "Live Production", // TODO: Update if status changes
+    },
+    metrics: [
+      {
+        label: "Match Radius",
+        value: "1–50 km",
+        detail: "Haversine nearest-match technician dispatch",
+      },
+      {
+        label: "Email Templates",
+        value: "16+",
+        detail: "Idempotent BullMQ + Redis notification queue",
+      },
+      {
+        label: "User Roles",
+        value: "3",
+        detail: "Customer, Technician & Admin RBAC dashboards",
+      },
+      {
+        label: "Invoice Export",
+        value: "PDF",
+        detail: "Shadow-free @media print receipt generator",
+      },
+    ],
+    problemStatement:
+      "Booking reliable home-service technicians often involves opaque pricing, slow back-and-forth coordination, no visibility into job progress, and messy manual invoicing for both customers and service providers.", // TODO: Refine with your own project motivation (dummy data)
+    solutionOverview:
+      "FixItNow streamlines the entire marketplace workflow with role-based dashboards, an interactive nearest-match map, a task-bidding board, SSLCOMMERZ payments, automated BullMQ email notifications at every lifecycle state, and crisp print-ready PDF receipts.", // TODO: Refine if needed
+    architectureFlow: [
+      {
+        step: "01",
+        title: "Next.js Role Portals",
+        description:
+          "App Router dashboards tailored for Customers, Technicians, and Admins with interactive MapLibre GL dispatch views.",
+        tech: "Next.js • MapLibre GL",
+      },
+      {
+        step: "02",
+        title: "Express Booking Engine",
+        description:
+          "JWT-protected APIs enforce slot availability, Haversine radius queries, and strict booking lifecycle transitions.",
+        tech: "Express • JWT • RBAC",
+      },
+      {
+        step: "03",
+        title: "Async Queue & Payments",
+        description:
+          "BullMQ + Redis dispatch 16+ idempotent email templates while SSLCOMMERZ verifies live payment callbacks.",
+        tech: "BullMQ • Redis • SSLCOMMERZ",
+      },
+      {
+        step: "04",
+        title: "Relational Persistence",
+        description:
+          "PostgreSQL + Prisma store bookings, applications, reviews, and transaction ledgers with Cloudinary media storage.",
+        tech: "PostgreSQL • Prisma",
+      },
+    ],
     techCategorized: {
       frontend: [
         "Next.js (App Router)",
@@ -519,6 +903,38 @@ export const PROJECTS: ProjectItems[] = [
       "Engineered a real-time geolocation engine with the Haversine formula to match customers with the closest technicians/tasks within a configurable radius.",
       "Built a complete booking lifecycle with role-based status transitions and automated email notifications at every state change.",
       "Designed CSS @media print rules and a popup print utility for clean, print-ready PDF client receipts.",
+    ],
+    gallery: [
+      {
+        title: "Customer & Technician Dashboards", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual FixItNow booking dashboard screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+      {
+        title: "Nearest-Match Dispatch Map", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual MapLibre GL nearest-match screenshot.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+      {
+        title: "Payments & PDF Invoice Export", // TODO: Replace with real screenshot & caption (dummy data)
+        caption: "Placeholder preview — replace with your actual payment history & printable PDF receipt.", // TODO: Update caption
+        image:
+          "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop", // TODO: Replace with real screenshot
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: "Queue Side Effects Outside Request Paths",
+        detail:
+          "Moving email delivery and reminders into BullMQ + Redis kept booking endpoints fast while ensuring idempotent delivery and retry resilience.", // TODO: Adjust with your own retrospective note
+      },
+      {
+        title: "Native @media Print Rules Go a Long Way",
+        detail:
+          "Dedicated print stylesheets eliminate heavy PDF server dependencies while generating crisp, shadow-free invoices directly in the browser.", // TODO: Adjust with your own retrospective note
+      },
     ],
     liveUrl: "https://fixitnow-frontend-theta.vercel.app/",
     githubUrl: "https://github.com/Shihab2022/FixItNow-",

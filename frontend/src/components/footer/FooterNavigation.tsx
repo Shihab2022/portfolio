@@ -20,9 +20,12 @@ export default function FooterNavigation({ links }: FooterNavigationProps) {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    e.preventDefault();
-    const targetElement = document.querySelector(href);
+    const hashIndex = href.indexOf("#");
+    if (hashIndex === -1) return;
+    const selector = href.slice(hashIndex);
+    const targetElement = document.querySelector(selector);
     if (targetElement) {
+      e.preventDefault();
       targetElement.scrollIntoView({ behavior: "smooth" });
     }
   };
