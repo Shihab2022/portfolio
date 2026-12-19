@@ -5,8 +5,8 @@ export const TIMELINE_CONFIG = [
     role: "Full-stack Developer",
     company: "Spatic",
     description:
-      "Supervise high-end engineering processes on next-gen dashboard suites. Mentored 8+ junior staff members while implementing modular cloud practices.",
-    techStack: ["Node.js", "TypeScript", "Python", "SQL", "PostgreSQL"],
+      "Built production full-stack web apps with React.js, TypeScript, Fastify/Node.js, and PostgreSQL—optimizing queries and indexing to cut core endpoint latency by 40% (500 ms to 300 ms) and reducing PostgreSQL load by 15% using Redis caching.",
+    techStack: ["React.js", "TypeScript", "Fastify", "Node.js", "PostgreSQL", "Redis"],
     colorTheme: {
       accent: "text-blue-400",
       badge: "bg-blue-500/10 text-blue-400 border-blue-500/20",
@@ -20,8 +20,8 @@ export const TIMELINE_CONFIG = [
     role: "Senior Frontend Developer",
     company: "Spatic",
     description:
-      "Managed highly functional REST and GraphQL microservice pipelines. Scaled query architectures across databases, resulting in a 40% query time reduction.",
-    techStack: ["Deck.gl", "Kepler.gl", "Material UI", "Next.js"],
+      "Developed interactive GIS visualization tools with Deck.gl, Mapbox, and Kepler.gl, rendering 100K+ spatial features in the browser with sub-300 ms initial layer load times.",
+    techStack: ["Deck.gl", "Mapbox", "Kepler.gl", "Material UI", "Next.js"],
     colorTheme: {
       accent: "text-purple-400",
       badge: "bg-purple-500/10 text-purple-400 border-purple-500/20",
@@ -35,8 +35,8 @@ export const TIMELINE_CONFIG = [
     role: "Frontend Developer",
     company: "Spatic",
     description:
-      "Designed UI states for e-commerce platforms using customized components and CSS assets. Reduced load times by 2 seconds using server caching modules.",
-    techStack: ["JavaScript", "React", "MongoDB", "CSS", "Tailwind"],
+      "Delivered features end-to-end with React.js, TypeScript, and modern UI frameworks, reviewed PRs, collaborated with designers, and maintained CI/CD pipelines.",
+    techStack: ["JavaScript", "TypeScript", "React.js", "Tailwind CSS", "CI/CD"],
     colorTheme: {
       accent: "text-cyan-400",
       badge: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",

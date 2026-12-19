@@ -1,51 +1,55 @@
 export const aboutData = {
-  name: "Alex Morgan",
-  role: "Principal Full Stack Architect",
+  name: "Md Shihab Uddin",
+  role: "Full-Stack Engineer",
   story:
-    "Over the past 8 years, I have engineered high-throughput web applications, scaled distributed cloud architectures, and shaped exceptional user interfaces. I bridge the gap between high-performance systems engineering and pixel-perfect design craftsmanship.",
+    "Full-stack engineer with 3+ years building production web applications with React.js, Node.js, and PostgreSQL. Specialized in geospatial visualization (Deck.gl, Mapbox, Kepler.gl) and real-time systems. Cut API latency by 40% and shipped map tools rendering 100K+ data points in the browser.",
   mission:
-    "To craft bulletproof web systems that combine sub-millisecond edge delivery with visceral user experiences.",
+    "To build fast, reliable full-stack applications that pair clean backend engineering with responsive, data-rich user experiences.",
   vision:
-    "Empowering enterprise organizations to discard heavy legacy software patterns in favor of fast, modern, and highly composable edge-native infrastructures.",
+    "Shipping scalable geospatial, real-time, and AI-powered web systems that solve real problems without unnecessary complexity.",
   goals: [
-    "Contribute advanced edge routing middleware optimizations directly to Next.js core frameworks.",
-    "Scale greenfield SaaS products from initial concept frameworks to millions of distributed daily active users.",
+    "Engineer high-throughput geospatial and real-time web applications with sub-second responsiveness.",
+    "Integrate pragmatic AI/LLM capabilities with reliable caching and rule-based fallbacks.",
   ],
   differentiation:
-    "Unlike pure systems engineers or standard UI developers, I work symmetrically across the entire stack. I write custom WebGL shaders with the same depth of precision that I use to architect database normalization trees and secure Redis caching layers.",
+    "I work across the full stack—from indexing PostgreSQL queries and tuning Redis caching layers to rendering 100K+ spatial features on GPU-accelerated Deck.gl and Mapbox canvases.",
   highlights: [
     {
       id: "hl-1",
-      title: "8+ Years",
-      subtitle: "Industry Experience",
+      title: "3+ Years",
+      subtitle: "Production Experience",
       description:
-        "Architecting resilient production apps for Fortune 500 innovators and hyper-growth startups.",
+        "Shipping full-stack web apps and interactive GIS tools at Spatic (Nov 2022 – Aug 2026).",
       gradient: "from-blue-500 to-indigo-600",
     },
     {
       id: "hl-2",
-      title: "99+",
-      subtitle: "Performance Score",
+      title: "40% Faster",
+      subtitle: "API Latency Reduction",
       description:
-        "Obsessively optimizing Core Web Vitals, server response latencies, and fluid visual loops.",
+        "Cut core endpoint latency from 500 ms to 300 ms and reduced PostgreSQL load by 15% with Redis.",
       gradient: "from-purple-500 to-pink-600",
     },
   ],
   values: [
     {
       id: "v-1",
-      title: "Uncompromised Quality",
+      title: "Performance & Reliability",
       description:
-        "Writing highly typed, self-documenting code with comprehensive test coverage matrices.",
+        "Indexed schemas, Redis caching, and resilient fallbacks built for production workloads.",
       icon: "ShieldCheck",
     },
     {
       id: "v-2",
-      title: "User-First Mentality",
+      title: "End-to-End Ownership",
       description:
-        "Ensuring fluid animations, micro-interactions, accessible elements, and comprehensive responsiveness.",
+        "Collaborating with designers, reviewing PRs, maintaining CI/CD, and shipping features cleanly.",
       icon: "Sparkles",
     },
+  ],
+  languages: [
+    { name: "Bangla", level: "Native" },
+    { name: "English", level: "Full Professional Proficiency" },
   ],
   floatingIcons: [
     { iconName: "ReactIcon", xOffset: 85, yOffset: 15, duration: 5.5 },

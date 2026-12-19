@@ -139,9 +139,9 @@ export default function MySkills() {
                 &lt;/&gt;
               </div>
               <h3 className="text-sm sm:text-xl font-bold leading-tight tracking-wide text-slate-100">
-                Full Stack
+                Full-Stack
                 <br />
-                Developer
+                Engineer
               </h3>
               <p className="text-[10px] sm:text-xs text-slate-400 mt-1 sm:mt-2.5 max-w-28 sm:max-w-36 leading-normal">
                 Passionate about building impactful digital experiences

@@ -193,8 +193,8 @@ export function Projects() {
               <div className="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-slate-800 bg-[#0F172A] shrink-0">
                 <div>
                   <span className="text-[11px] font-mono text-blue-400 uppercase tracking-widest block">
-                    PROJECT {selectedProject.number}` // TECHNICAL ARCHITECTURE
-                    DEEP DIVE`
+                    PROJECT {selectedProject.number} {"//"} TECHNICAL
+                    ARCHITECTURE DEEP DIVE
                   </span>
                   <h3 id="case-study-title" className="mt-0.5 text-2xl font-serif font-bold text-white sm:text-3xl">
                     {selectedProject.title}

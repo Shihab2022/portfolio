@@ -25,6 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ data }) => {
   }, [data.titles.length]);
   return (
     <section
+      id="home"
       className="relative min-h-screen w-full flex items-center justify-center overflow-hidden px-4 sm:px-8 md:px-16 lg:px-24 py-20 select-none"
       aria-label="Introduction presentation section"
     >

@@ -1,5 +1,5 @@
 import { IconType } from "react-icons";
-import { FaGithub, FaLinkedin, FaXTwitter, FaDribbble } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaFacebook } from "react-icons/fa6";
 import { FiMail, FiPhone, FiMapPin } from "react-icons/fi";
 
 export interface TechBadge {
@@ -39,48 +39,62 @@ export interface FooterData {
 }
 
 export const footerData: FooterData = {
-  name: "MD Shihab Uddin ",
+  name: "Md Shihab Uddin",
   tagline:
-    "Building scalable, high-performance web applications with modern technologies and exceptional user experiences.",
+    "Full-stack engineer building production web applications, geospatial visualization tools (Deck.gl, Mapbox, Kepler.gl), and real-time AI-powered systems.",
   availability: {
     status: true,
-    label: "Available for Freelance",
-    subtext: "Open to Remote Opportunities",
+    label: "Actively Seeking Full-Time Roles",
+    subtext: "Open to Remote · Dhaka, Bangladesh",
   },
   navigationLinks: [
     { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#experience" },
     { label: "Contact", href: "#contact" },
   ],
   contactInfo: [
     {
       icon: FiMail,
       label: "Email",
-      value: "hello@alexmorgan.dev",
-      href: "mailto:hello@alexmorgan.dev",
+      value: "uddinmdshihab452@gmail.com",
+      href: "mailto:uddinmdshihab452@gmail.com",
     },
     {
       icon: FiPhone,
       label: "Phone",
-      value: "+1 (555) 234-5678",
-      href: "tel:+15552345678",
+      value: "+880 1778825868",
+      href: "tel:+8801778825868",
     },
     {
       icon: FiMapPin,
       label: "Location",
-      value: "San Francisco, CA",
-      href: "https://maps.google.com",
+      value: "Dhaka, Bangladesh",
+      href: "https://www.google.com/maps/place/Dhaka",
     },
   ],
   socialLinks: [
-    { icon: FaGithub, label: "GitHub", href: "https://github.com" },
-    { icon: FaLinkedin, label: "LinkedIn", href: "https://linkedin.com" },
-    { icon: FaXTwitter, label: "Twitter / X", href: "https://twitter.com" },
-    { icon: FaDribbble, label: "Dribbble", href: "https://dribbble.com" },
-    { icon: FiMail, label: "Email", href: "mailto:hello@alexmorgan.dev" },
+    {
+      icon: FaGithub,
+      label: "GitHub",
+      href: "https://github.com/Shihab2022",
+    },
+    {
+      icon: FaLinkedin,
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/shihab2023",
+    },
+    {
+      icon: FaFacebook,
+      label: "Facebook",
+      href: "https://www.facebook.com/mdshihab.uddin.92372446",
+    },
+    {
+      icon: FiMail,
+      label: "Email",
+      href: "mailto:uddinmdshihab452@gmail.com",
+    },
   ],
   techStack: [
     { name: "Next.js" },
